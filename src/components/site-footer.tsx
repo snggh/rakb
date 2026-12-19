@@ -6,6 +6,8 @@ import { YoutubeLogoIcon } from "@phosphor-icons/react/dist/ssr/YoutubeLogo";
 import type { Icon, IconWeight } from "@phosphor-icons/react";
 import { RegisterCta } from "@/components/register-cta";
 import { LogoBadge } from "@/components/logo";
+import { MissionPatch } from "@/components/mission-patch";
+import { event } from "@/content/event";
 import { site } from "@/lib/site";
 
 const contactIcon = {
@@ -78,6 +80,17 @@ export function SiteFooter() {
             {site.whatsappNumber}
           </ContactLink>
           <div className="mt-2.5 text-(--dimmer)">© 2026 {site.name}</div>
+        </div>
+      </div>
+      <div className="wrap footer-mission">
+        <MissionPatch
+          className="footer-patch"
+          concept={event.mission.concept}
+          caption={`${event.mission.code} · ${event.mission.patchDate}`}
+          legend="02"
+        />
+        <div className="mono">
+          {event.mission.concept} · {event.mission.code} · {event.mission.coordinates}
         </div>
       </div>
     </footer>

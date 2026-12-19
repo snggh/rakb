@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Michroma } from "next/font/google";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { activeColorway, defaultLegendMode } from "@/content/theme";
@@ -17,6 +17,15 @@ const geist = Geist({
 const geistMono = Geist_Mono({
   subsets: ["latin"],
   variable: "--font-geist-mono",
+  display: "swap",
+});
+
+// Wide display face for the Mars Cadet colorway's titles and mission labels.
+// It ships one weight; colorways that don't use it never reference the variable.
+const michroma = Michroma({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-michroma",
   display: "swap",
 });
 
@@ -47,8 +56,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#000000" },
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#1b1d1d" },
+    { media: "(prefers-color-scheme: light)", color: "#f2f2ef" },
   ],
 };
 
@@ -64,7 +73,7 @@ export default function RootLayout({
       suppressHydrationWarning
       data-theme={defaultLegendMode}
       data-colorway={activeColorway}
-      className={`${geist.variable} ${geistMono.variable}`}
+      className={`${geist.variable} ${geistMono.variable} ${michroma.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />

@@ -2,6 +2,9 @@ import Link from "next/link";
 import { GalleryPreviewBrowser } from "@/components/gallery-browser";
 import { ImageSlot } from "@/components/image-slot";
 import { HeroMascot } from "@/components/hero-mascot";
+import { HudFrame, HudGrid } from "@/components/hud";
+import { MissionClock } from "@/components/mission-clock";
+import { MissionPatch } from "@/components/mission-patch";
 import { RegisterCta } from "@/components/register-cta";
 import { Reveal } from "@/components/reveal";
 import { VenueMap } from "@/components/venue-map";
@@ -18,15 +21,15 @@ export default function HomePage() {
   return (
     <main>
       <section className="band-bottom relative overflow-hidden">
+        <HudGrid />
         <div className="glow" />
         <div className="wrap relative pt-22 pb-18">
           <div className="hero-grid">
             <Reveal>
-              <div className="mb-6.5 flex items-center gap-2.5">
+              <div className="mission-eyebrow mb-6.5">
                 <span className="status-dot" />
-                <span className="mono">
-                  {event.status} · {event.volume}
-                </span>
+                <span className="mission-concept">{event.mission.concept}</span>
+                <span className="mono">{event.mission.code}</span>
               </div>
               <h1 className="hero-title">
                 {event.titleLines[0]}
@@ -46,11 +49,26 @@ export default function HomePage() {
               </div>
             </Reveal>
             <Reveal delay={0.08}>
-              <figure>
-                <div className="relative" style={{ aspectRatio: "4 / 3" }}>
-                  <HeroMascot className="absolute inset-0 h-full w-full" />
-                </div>
-              </figure>
+              <HudFrame
+                topLeft={`Status · ${event.status}`}
+                topRight={
+                  <MissionClock startsAt={event.mission.startsAt} endsAt={event.mission.endsAt} />
+                }
+                bottomLeft={event.mission.coordinates}
+                bottomRight={event.volume}
+              >
+                <figure className="m-0">
+                  <div className="relative" style={{ aspectRatio: "4 / 3" }}>
+                    <HeroMascot className="absolute inset-0 h-full w-full" />
+                  </div>
+                </figure>
+                <MissionPatch
+                  className="hero-patch"
+                  concept={event.mission.concept}
+                  caption={`${event.mission.code} · ${event.mission.patchDate}`}
+                  legend="02"
+                />
+              </HudFrame>
             </Reveal>
           </div>
         </div>
@@ -59,17 +77,17 @@ export default function HomePage() {
       <div className="band-bottom">
         <div className="wrap cell-grid">
           <Reveal className="cell">
-            <div className="mono mb-2.5">Date</div>
+            <div className="mono hud-label mb-2.5">Date</div>
             <div className="text-stat font-medium tracking-display">{event.dateLabel}</div>
             <div className="mt-1.5 text-ui text-(--dimmer)">{event.dayLabel}</div>
           </Reveal>
           <Reveal className="cell" delay={0.05}>
-            <div className="mono mb-2.5">Location</div>
+            <div className="mono hud-label mb-2.5">Location</div>
             <div className="text-stat font-medium tracking-display">{event.venue.shortName}</div>
             <div className="mt-1.5 text-ui text-(--dimmer)">{event.venue.shortAddress}</div>
           </Reveal>
           <Reveal className="cell" delay={0.1}>
-            <div className="mono mb-2.5">Capacity</div>
+            <div className="mono hud-label mb-2.5">Capacity</div>
             <div className="text-stat font-medium tracking-display">{event.capacity}</div>
             <div className="mt-1.5 text-ui text-(--dimmer)">{event.capacityNote}</div>
           </Reveal>
@@ -79,7 +97,7 @@ export default function HomePage() {
       <div className="wrap py-18">
         <div className="grid grid-cols-[repeat(auto-fit,minmax(18.75rem,1fr))] gap-14">
           <Reveal>
-            <div className="mono mb-4.5">Announcement</div>
+            <div className="mono hud-label mb-4.5">Announcement</div>
             <p className="max-w-52ch text-base leading-prose text-pretty whitespace-pre-line text-(--dim)">
               {event.announcement}
             </p>
@@ -91,7 +109,7 @@ export default function HomePage() {
             />
           </Reveal>
           <div>
-            <div className="mono mb-4.5">What happens in the room</div>
+            <div className="mono hud-label mb-4.5">What happens in the room</div>
             <div>
               {highlights.map((item, i) => (
                 <Reveal key={item.no} delay={i * 0.04}>

@@ -23,6 +23,8 @@
   --font-heading-weight: 500;
   --font-body: var(--font-geist), system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  /* Hero, page titles and section headings. A colorway may swap in its own face. */
+  --font-display: var(--font-heading);
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -34,6 +36,11 @@
   --radius-sm: 5px;
   --radius-md: 8px;
   --radius-lg: 10px;
+  /* Shape — a colorway can square things off without touching components. */
+  --radius-control: 8px; /* buttons, inputs */
+  --radius-surface: 10px; /* panels, image slots */
+  --radius-dialog: 12px;
+  --radius-badge: 5px;
 
   --shadow-sm: 0 0 0 1px var(--color-divider);
   --shadow-md: 0 0 0 1px var(--line-hi);
@@ -48,6 +55,42 @@
   --dur-modal: 250ms;
   --dur-reveal: 500ms;
   --dur-theme: 220ms;
+
+  /* HUD chrome (grid, frame brackets, readouts, mission patch). These follow
+     whichever colorway is active; a colorway may override any of them. */
+  --hud-line: var(--ph-grid);
+  --hud-line-major: var(--color-divider);
+  --hud-bracket: var(--line-focus);
+  --hud-accent: var(--color-accent);
+  --hud-gold: var(--color-accent-2);
+  --hud-readout: var(--dimmer);
+
+  --patch-bg: var(--color-strong);
+  --patch-ring: var(--color-accent);
+  --patch-text: var(--color-bg);
+  --patch-disc: var(--color-bg);
+  --patch-cap: var(--line-hi);
+  --patch-cap-top: var(--color-surface);
+  --patch-cap-ink: var(--color-strong);
+
+  /* Feature panel (e.g. "Open all day" on the schedule): a heavier surface. */
+  --feature-bg: var(--color-raised);
+  --feature-fg: var(--color-strong);
+  --feature-line: var(--color-divider);
+  --feature-icon: var(--color-accent-2);
+
+  /* Mascot paint — the GMK A artwork's own colours unless a colorway repaints it. */
+  --mascot-ink: #1d648a;
+  --mascot-ink-2: #00648c;
+  --mascot-callout: #00648c;
+  --mascot-cap: #d8dee2;
+  --mascot-cap-side: #7c93a0;
+  --mascot-accent: #a44747;
+  --mascot-accent-deep: #7c2f2f;
+  --mascot-spark: #a44747;
+  --mascot-eye: #faefdd;
+  --mascot-pupil: #251c14;
+  --mascot-highlight: #ffffff;
 }
 
 /* ---------------------------------------------------------------------------
@@ -407,6 +450,210 @@
 }
 
 /* ---------------------------------------------------------------------------
+   Colorway: "Mars Cadet" — Meetup Vol. 2, "Mission: Keyboard Exploration".
+   Inspired by GMK Mars Cadet, not copied from it: off-white and grey mission
+   hardware, charcoal instruments, one safety-orange accent, and a rare touch of
+   solar-array gold. Brief palette: #F2F2EF #C5C7CA #727474 #393B3B #EE6900.
+   BoW is this colorway's first-visit default (see src/content/theme.ts).
+
+   Orange is never body text on the light board (2.8:1); text that needs to
+   read as accent uses the burnt shade --color-accent-2 instead (5.1:1).
+   ------------------------------------------------------------------------ */
+[data-colorway="mars-cadet"][data-theme="bow"] {
+  --color-scheme: light;
+
+  --color-bg: #f2f2ef;
+  --color-surface: #e7e7e3;
+  --color-raised: #fafaf8;
+  --color-field: #fafaf8;
+  --color-text: #393b3b;
+  --color-ink: #393b3b;
+  --color-strong: #1b1d1d;
+  --dim: #5e6060;
+  --dimmer: #666868;
+  --nav-ink: #4a4c4c;
+
+  --color-divider: #dadbd8;
+  --line-hi: #c5c7ca;
+  --line-focus: #9ea0a2;
+
+  --color-accent: #e06200;
+  --color-accent-2: #a84a00;
+  --color-accent-3: #833900;
+  --accent-soft-bg: rgba(238, 105, 0, 0.1);
+  --accent-soft-line: rgba(238, 105, 0, 0.32);
+
+  /* Safety orange with a near-black legend: 5.9:1, and very much on-brief. */
+  --btn-primary-bg: #ee6900;
+  --btn-primary-fg: #16110d;
+  --btn-primary-bg-hover: #d95f00;
+  --btn-secondary-hover-bg: #e7e7e3;
+
+  --wash: rgba(57, 59, 59, 0.03);
+  --ph-grid: rgba(57, 59, 59, 0.05);
+  --selection: rgba(238, 105, 0, 0.2);
+  --inset-hi: rgba(255, 255, 255, 0.7);
+  --inset-hi-strong: rgba(255, 255, 255, 0.85);
+  --ring: 0 0 0 3px rgba(238, 105, 0, 0.16);
+
+  --header-bg: rgba(242, 242, 239, 0.78);
+  --footer-bg: #e7e7e3;
+  --scrim: rgba(27, 29, 29, 0.55);
+  --scrim-solid: rgba(27, 29, 29, 0.9);
+  --shadow-lg: 0 24px 80px rgba(27, 29, 29, 0.18);
+
+  --glow-accent: rgba(238, 105, 0, 0.1);
+  --glow-soft: rgba(57, 59, 59, 0.06);
+  --glow-dot: 0 0 8px 1px rgba(238, 105, 0, 0.45);
+
+  --map-filter: grayscale(0.85) contrast(1.02);
+
+  --shader-bg: #f2f2ef;
+  --shader-ink: #393b3b;
+  --shader-accent: #ee6900;
+
+  --hud-line: rgba(57, 59, 59, 0.06);
+  --hud-line-major: rgba(57, 59, 59, 0.11);
+  --hud-bracket: #393b3b;
+  --hud-accent: #ee6900;
+  --hud-gold: #a87a1e;
+  --hud-readout: #5e6060;
+
+  --patch-bg: #393b3b;
+  --patch-ring: #ee6900;
+  --patch-text: #f2f2ef;
+  --patch-disc: #f2f2ef;
+  --patch-cap: #c5c7ca;
+  --patch-cap-top: #e2e3e1;
+  --patch-cap-ink: #393b3b;
+
+  --feature-bg: #1b1d1d;
+  --feature-fg: #f2f2ef;
+  --feature-line: #393b3b;
+  --feature-icon: #ff8a3d;
+
+  --mascot-ink: #393b3b;
+  --mascot-ink-2: #393b3b;
+  --mascot-callout: #e06200;
+  --mascot-cap: #c5c7ca;
+  --mascot-cap-side: #727474;
+  --mascot-accent: #ee6900;
+  --mascot-accent-deep: #b34f00;
+  --mascot-spark: #c89a2e;
+  --mascot-eye: #fafaf8;
+  --mascot-pupil: #1b1d1d;
+  --mascot-highlight: #ffffff;
+
+  --logo-border: #393b3b;
+  --logo-plate: #f2f2ef;
+  --logo-pill: #393b3b;
+  --logo-tagline: #393b3b;
+  --logo-letter-r: #f2f2ef;
+  --logo-letter-a: #f2f2ef;
+  --logo-letter-k: #f2f2ef;
+  --logo-letter-b: #f2f2ef;
+  --logo-mark: #ee6900;
+  --logo-wink: #ee6900;
+}
+
+[data-colorway="mars-cadet"][data-theme="wob"],
+[data-colorway="mars-cadet"]:root:not([data-theme]) {
+  --color-scheme: dark;
+
+  --color-bg: #1b1d1d;
+  --color-surface: #242626;
+  --color-raised: #2c2e2e;
+  --color-field: #242626;
+  --color-text: #e4e4e0;
+  --color-ink: #e4e4e0;
+  --color-strong: #f2f2ef;
+  --dim: #c5c7ca;
+  --dimmer: #8c8e8f;
+  --nav-ink: #b9bbbd;
+
+  --color-divider: #303232;
+  --line-hi: #454848;
+  --line-focus: #5d6060;
+
+  --color-accent: #ee6900;
+  --color-accent-2: #ff8a3d;
+  --color-accent-3: #ffb27a;
+  --accent-soft-bg: rgba(238, 105, 0, 0.12);
+  --accent-soft-line: rgba(238, 105, 0, 0.32);
+
+  --btn-primary-bg: #ee6900;
+  --btn-primary-fg: #16110d;
+  --btn-primary-bg-hover: #ff7a1a;
+  --btn-secondary-hover-bg: #2a2c2c;
+
+  --ph-grid: rgba(242, 242, 239, 0.04);
+  --selection: rgba(238, 105, 0, 0.28);
+
+  --header-bg: rgba(27, 29, 29, 0.74);
+  --footer-bg: #161818;
+  --glow-accent: rgba(238, 105, 0, 0.12);
+  --glow-soft: rgba(242, 242, 239, 0.05);
+  --glow-dot: 0 0 10px 2px rgba(238, 105, 0, 0.55);
+
+  --shader-bg: #1b1d1d;
+  --shader-ink: #e4e4e0;
+  --shader-accent: #ee6900;
+
+  --hud-line: rgba(242, 242, 239, 0.035);
+  --hud-line-major: rgba(242, 242, 239, 0.07);
+  --hud-bracket: #c5c7ca;
+  --hud-accent: #ee6900;
+  --hud-gold: #d9a62e;
+  --hud-readout: #a3a5a6;
+
+  --patch-bg: #2c2e2e;
+  --patch-ring: #ee6900;
+  --patch-text: #f2f2ef;
+  --patch-disc: #f2f2ef;
+  --patch-cap: #c5c7ca;
+  --patch-cap-top: #e2e3e1;
+  --patch-cap-ink: #393b3b;
+
+  --feature-bg: #2c2e2e;
+  --feature-fg: #f2f2ef;
+  --feature-line: #454848;
+  --feature-icon: #ff8a3d;
+
+  --mascot-ink: #393b3b;
+  --mascot-ink-2: #393b3b;
+  --mascot-callout: #e06200;
+  --mascot-cap: #c5c7ca;
+  --mascot-cap-side: #727474;
+  --mascot-accent: #ee6900;
+  --mascot-accent-deep: #b34f00;
+  --mascot-spark: #d9a62e;
+  --mascot-eye: #fafaf8;
+  --mascot-pupil: #1b1d1d;
+  --mascot-highlight: #ffffff;
+
+  --logo-border: #f2f2ef;
+  --logo-plate: #393b3b;
+  --logo-pill: #f2f2ef;
+  --logo-tagline: #f2f2ef;
+  --logo-letter-r: #393b3b;
+  --logo-letter-a: #393b3b;
+  --logo-letter-k: #393b3b;
+  --logo-letter-b: #393b3b;
+  --logo-mark: #ee6900;
+  --logo-wink: #ee6900;
+}
+
+/* Type and shape. Michroma is very wide, so it runs smaller than the house
+   face, caps-only, and with no negative tracking (it is already open). */
+[data-colorway="mars-cadet"] {
+  --font-display: var(--font-michroma), var(--font-heading);
+  --radius-control: 3px;
+  --radius-surface: 4px;
+  --radius-dialog: 6px;
+  --radius-badge: 2px;
+}
+
+/* ---------------------------------------------------------------------------
    Template for the next meetup colorway. Copy, rename, fill in, then set
    `activeColorway` in src/content/theme.ts. Only the tokens that actually
    change need to be listed — the rest fall through to the default colorway.
@@ -492,6 +739,14 @@ h6 {
   letter-spacing: -0.02em;
   margin: 0 0 var(--space-2);
   color: var(--color-text);
+}
+
+h1,
+h2,
+.page-title,
+.page-title-lg,
+.hero-title {
+  font-family: var(--font-display);
 }
 
 /* Tracking is size-specific: tighter as type grows, ~0 near body size. */
@@ -750,7 +1005,7 @@ figcaption {
   overflow: hidden;
   background: var(--color-surface);
   border: 1px solid var(--color-divider);
-  border-radius: 10px;
+  border-radius: var(--radius-surface);
   box-shadow: inset 0 1px 0 var(--inset-hi); /* light catching the surface */
   transition:
     border-color var(--dur-hover) ease,
@@ -777,7 +1032,7 @@ figcaption {
   background: transparent;
   border: 1px solid transparent;
   padding: 0.625rem 1.125rem;
-  border-radius: 8px;
+  border-radius: var(--radius-control);
   transition:
     background-color var(--dur-hover) ease,
     border-color var(--dur-hover) ease,
@@ -858,7 +1113,7 @@ figcaption {
   caret-color: var(--color-text);
   background: var(--color-field);
   border: 1px solid var(--color-divider);
-  border-radius: 8px;
+  border-radius: var(--radius-control);
   transition:
     border-color var(--dur-hover) ease,
     box-shadow var(--dur-hover) ease;
@@ -941,7 +1196,7 @@ figcaption {
   flex-direction: column;
   gap: var(--space-3);
   padding: 1.5rem;
-  border-radius: 12px;
+  border-radius: var(--radius-dialog);
   background: var(--color-raised);
   border: 1px solid var(--color-divider);
   box-shadow:
@@ -975,6 +1230,7 @@ figcaption {
 .image-slot {
   position: relative;
   overflow: hidden;
+  border-radius: var(--radius-surface);
   width: 100%;
   height: 100%;
   background: var(--color-surface);
@@ -1421,7 +1677,7 @@ html:not(.lightbox-open) .site-shell {
 
 .vol-badge {
   border: 1px solid var(--color-divider);
-  border-radius: 5px;
+  border-radius: var(--radius-badge);
   padding: 0.125rem 0.375rem;
   font-size: 0.625rem;
   white-space: nowrap;
@@ -2433,7 +2689,7 @@ html:not(.lightbox-open) .site-shell {
   flex-direction: column;
   gap: var(--space-3);
   padding: 1rem;
-  border-radius: 12px;
+  border-radius: var(--radius-dialog);
   background: var(--color-raised);
   border: 1px solid var(--color-divider);
   box-shadow:
@@ -2473,5 +2729,407 @@ html:not(.lightbox-open) .site-shell {
   .run-backdrop,
   .run-dialog {
     animation: none;
+  }
+}
+
+/* ============================================================================
+   HUD chrome — technical grid, viewfinder frame, readouts, mission patch.
+   Reads --hud-* / --patch-* tokens only, so it sits in any colorway; the Mars
+   Cadet colorway is the one that dresses it in instrument greys and orange.
+   ========================================================================== */
+
+.hud-grid {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, var(--hud-line-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--hud-line-major) 1px, transparent 1px),
+    linear-gradient(to right, var(--hud-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--hud-line) 1px, transparent 1px);
+  background-size:
+    7.5rem 7.5rem,
+    7.5rem 7.5rem,
+    1.5rem 1.5rem,
+    1.5rem 1.5rem;
+  background-position: center top;
+  /* Fade out toward the edges so the grid reads as depth, not wallpaper. */
+  mask-image: radial-gradient(ellipse 75% 85% at 60% 40%, #000 30%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 85% at 60% 40%, #000 30%, transparent 78%);
+}
+
+.hud-label::before {
+  content: "";
+  display: inline-block;
+  width: 0.375rem;
+  height: 0.375rem;
+  margin-right: 0.5rem;
+  vertical-align: 0.06rem;
+  background: var(--hud-accent);
+}
+
+.mission-eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+.mission-concept {
+  font-family: var(--font-display);
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-accent-2);
+}
+
+.mission-eyebrow .mono {
+  padding-left: 0.75rem;
+  border-left: 1px solid var(--line-hi);
+}
+
+/* Viewfinder around the hero object. The padding is the breathing room the
+   readouts sit in; the brackets mark the corners of the "lens". */
+.hud-frame {
+  position: relative;
+  padding: 2rem 1.25rem;
+}
+
+.hud-corner {
+  position: absolute;
+  width: 1.125rem;
+  height: 1.125rem;
+  border: 0 solid var(--hud-bracket);
+}
+
+.hud-corner[data-corner="tl"] {
+  top: 0;
+  left: 0;
+  border-top-width: 1.5px;
+  border-left-width: 1.5px;
+  border-color: var(--hud-accent);
+}
+
+.hud-corner[data-corner="tr"] {
+  top: 0;
+  right: 0;
+  border-top-width: 1.5px;
+  border-right-width: 1.5px;
+}
+
+.hud-corner[data-corner="bl"] {
+  bottom: 0;
+  left: 0;
+  border-bottom-width: 1.5px;
+  border-left-width: 1.5px;
+}
+
+.hud-corner[data-corner="br"] {
+  bottom: 0;
+  right: 0;
+  border-bottom-width: 1.5px;
+  border-right-width: 1.5px;
+}
+
+/* Ruler ticks down the middle of each side edge. */
+.hud-tick {
+  position: absolute;
+  top: 50%;
+  width: 0.5rem;
+  height: 4.5rem;
+  transform: translateY(-50%);
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--hud-bracket) 0 1px,
+    transparent 1px 0.5625rem
+  );
+  opacity: 0.55;
+}
+
+.hud-tick[data-edge="left"] {
+  left: 0;
+}
+
+.hud-tick[data-edge="right"] {
+  right: 0;
+  transform: translateY(-50%) scaleX(-1);
+}
+
+.hud-readout {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--hud-readout);
+  white-space: nowrap;
+}
+
+.hud-readout[data-corner="tl"] {
+  top: 0.375rem;
+  left: 1.75rem;
+}
+
+.hud-readout[data-corner="tr"] {
+  top: 0.375rem;
+  right: 1.75rem;
+  color: var(--color-accent-2);
+}
+
+.hud-readout[data-corner="bl"] {
+  bottom: 0.375rem;
+  left: 1.75rem;
+}
+
+.hud-readout[data-corner="br"] {
+  bottom: 0.375rem;
+  right: 1.75rem;
+}
+
+.mission-patch {
+  display: block;
+  overflow: visible;
+}
+
+.mission-patch-type {
+  font-family: var(--font-display);
+}
+
+/* Stitched onto the hero's empty lower-right, tilted like a real patch. */
+.hero-patch {
+  position: absolute;
+  right: 1.5rem;
+  bottom: 2.25rem;
+  width: clamp(4.5rem, 9vw, 6.25rem);
+  height: auto;
+  transform: rotate(-8deg);
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.14));
+  pointer-events: none;
+}
+
+.footer-mission {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  padding-bottom: 2rem;
+  border-top: 1px solid var(--color-divider);
+}
+
+.footer-patch {
+  width: 3.5rem;
+  height: 3.5rem;
+  flex: none;
+}
+
+@media (max-width: 40rem) {
+  /* Keep the dot and the full concept on one line on a phone; the code drops below. */
+  .mission-concept {
+    font-size: 0.625rem;
+    letter-spacing: 0.08em;
+  }
+
+  .mission-eyebrow .mono {
+    flex-basis: 100%;
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .hud-frame {
+    padding: 1.75rem 0.5rem;
+  }
+
+  .hud-readout[data-corner="tl"],
+  .hud-readout[data-corner="bl"] {
+    left: 1.5rem;
+  }
+
+  .hud-readout[data-corner="tr"],
+  .hud-readout[data-corner="br"] {
+    right: 1.5rem;
+  }
+
+  /* Two readouts per edge don't fit a phone; keep the clock and the place. */
+  .hud-readout[data-corner="tl"],
+  .hud-readout[data-corner="br"] {
+    display: none;
+  }
+
+  .hero-patch {
+    right: 0.75rem;
+    bottom: 1.75rem;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Mars Cadet — display type. Michroma is wide and ships one weight, so titles
+   run caps-only, smaller than the house face, with neutral tracking; weight
+   600 would only be faux-bolded.
+   ------------------------------------------------------------------------ */
+[data-colorway="mars-cadet"] :is(h1, h2, .page-title, .page-title-lg, .hero-title) {
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+
+[data-colorway="mars-cadet"] .hero-title {
+  /* "RUANG AKSARA" is ~12× the font size wide; this keeps it on one line in
+     the hero column at every width. */
+  font-size: clamp(1.5rem, 3.4vw, 2.625rem);
+  line-height: 1.12;
+}
+
+[data-colorway="mars-cadet"] .hero-title .dim {
+  font-weight: 400;
+}
+
+[data-colorway="mars-cadet"] :is(.page-title, .page-title-lg) {
+  font-size: clamp(1.5rem, 3.6vw, 2.5rem);
+  line-height: 1.12;
+}
+
+[data-colorway="mars-cadet"] h1 {
+  font-size: 1.875rem;
+}
+
+[data-colorway="mars-cadet"] h2 {
+  font-size: 1.375rem;
+  line-height: 1.25;
+}
+
+[data-colorway="mars-cadet"] .btn {
+  font-weight: 600;
+}
+
+/* Page kickers ("Schedule", "FAQ") carry the same orange tick as HUD labels. */
+[data-colorway="mars-cadet"] .page-kicker::before {
+  content: "";
+  display: inline-block;
+  width: 0.375rem;
+  height: 0.375rem;
+  margin-right: 0.5rem;
+  vertical-align: 0.06rem;
+  background: var(--hud-accent);
+}
+
+/* ---------------------------------------------------------------------------
+   Schedule — rundown list beside the "open all day" panel.
+   ------------------------------------------------------------------------ */
+.rundown-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(16rem, 1fr);
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.rundown {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line-hi);
+}
+
+.rundown-row {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 0.25rem 1.25rem;
+  align-items: baseline;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--line-hi);
+}
+
+.rundown-time {
+  font-family: var(--font-mono);
+  font-size: 1.125rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-accent-2);
+}
+
+/* Maghrib follows the sun, not us: the ± reads as "about". */
+.rundown-time[data-approximate] {
+  opacity: 0.8;
+}
+
+.rundown-title {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--color-strong);
+}
+
+.rundown-note {
+  font-size: var(--text-ui-md);
+  line-height: 1.5;
+  color: var(--dim);
+}
+
+.rundown-footnote {
+  margin: 3rem 0 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-ui-sm);
+  color: var(--dimmer);
+}
+
+.open-all-day {
+  background: var(--feature-bg);
+  color: var(--feature-fg);
+  border-radius: calc(var(--radius-surface) * 3);
+  padding: 1.75rem 1.75rem 1.25rem;
+}
+
+.open-all-day-label {
+  color: var(--feature-icon);
+  font-size: 0.75rem;
+}
+
+.open-all-day-hours {
+  margin: 0.5rem 0 1rem;
+  font-family: var(--font-display);
+  font-size: 1.625rem;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.open-all-day-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.open-all-day-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--feature-line);
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.open-all-day-list svg {
+  flex: none;
+  color: var(--feature-icon);
+}
+
+@media (max-width: 53.75rem) {
+  .rundown-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 40rem) {
+  .rundown-row {
+    grid-template-columns: 4.75rem minmax(0, 1fr);
+  }
+
+  .rundown-note {
+    grid-column: 2;
+  }
+
+  .rundown-time {
+    font-size: 1rem;
   }
 }
