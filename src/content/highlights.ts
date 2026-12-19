@@ -6,23 +6,23 @@ export const highlights = [
   },
   {
     no: "02",
-    title: "Lube & mod session",
-    body: "Work stations for lubing switches, band-aid mods, and stabiliser work. Tools provided.",
+    title: "Keyboard workshop & Photography corner",
+    body: "Explore keyboard customization through hands-on workshops, then capture your build at our Photography Corner.",
   },
   {
     no: "03",
-    title: "Technical talk",
-    body: "Short discussions on mounting styles, plate materials, and foam — led by members who have been at this a while.",
+    title: "Talkshow Session",
+    body: "Join Ebii.coo as he shares his journey as a content creator and insights on creating engaging content, growing an audience, and turning creativity into income.",
   },
   {
     no: "04",
-    title: "Trade & small auction",
-    body: "Single keycaps, leftover switches, and artisans looking for a new home.",
+    title: "Games",
+    body: "Put your skills and knowledge to the test with our Typing Race and Kahoot Quiz. Compete against fellow enthusiasts, have fun, and stand a chance to win exciting prizes.",
   },
   {
     no: "05",
-    title: "Games & typing race",
-    body: "A typing race bracket, a Kahoot round, and keyboard trivia — open to everyone in the room, no entry fee.",
+    title: "Stamp Card",
+    body: "Complete tasks throughout the event and collect stamps along the way. Gather enough stamps to qualify for our end-of-event Spin the Wheel giveaway for a chance to win exciting prizes!",
   },
   {
     no: "06",

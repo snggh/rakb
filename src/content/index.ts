@@ -1,6 +1,6 @@
 export { event, mapEmbedSrc } from "./event";
 export { highlights } from "./highlights";
-export { rundown, scheduleDraft, scheduleNote } from "./schedule";
+export { rundown } from "./schedule";
 export { arrivalNotes, transport } from "./transport";
 export { rules, rulesIntro, termsClosing, termsPreamble, zeroTolerance } from "./rules";
 export { faqs } from "./faqs";
