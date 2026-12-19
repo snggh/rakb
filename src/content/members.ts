@@ -10,24 +10,24 @@ export const members: Member[] = [
     id: "seno",
     name: "Seno Rahmanto",
     role: "Founder & Creative Lead",
-    photo: "/team/seno.jpg",
+    photo: "/team/seno.webp",
   },
   {
     id: "dito",
     name: "Pradipto Jati",
     role: "Finance & Administration",
-    photo: "/team/dito.jpg",
+    photo: "/team/dito.webp",
   },
   {
     id: "arden",
     name: "Arden Joewondo",
     role: "Program Lead & Operations",
-    photo: "/team/arden.jpg",
+    photo: "/team/arden.webp",
   },
   {
     id: "hendra",
     name: "Hendra Saputra",
     role: "Advisor & Partner Relations",
-    photo: "/team/hendra.jpg",
+    photo: "/team/hendra.webp",
   },
 ];

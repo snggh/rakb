@@ -76,7 +76,7 @@ wizard mostly configures itself.
 
 5. Custom domain (only once this project is repointed at `main` for real
    production): project → **Settings → Domains & Routes** → add
-   `ruangaksarakeyboard.com`. TLS is issued automatically.
+   `rakb.co.id` (see **Domains** below). TLS is issued automatically.
 
 ## What this costs at scale: nothing
 

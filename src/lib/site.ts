@@ -2,7 +2,7 @@ export const site = {
   name: "Ruang Aksara Keyboard",
   description:
     "Ruang Aksara Keyboard is a collective movement built around bringing people together through mechanical keyboards",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://ruangaksarakeyboard.com",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://rakb.co.id",
   instagram: "https://www.instagram.com/ruangaksarakb/",
   youtube: "https://www.youtube.com/@ruangaksarakb",
   instagramHandle: "@ruangaksarakb",

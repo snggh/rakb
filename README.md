@@ -4,6 +4,8 @@ Website for the Ruang Aksara Keyboard community and Meetup Vol. 2.
 
 ## Run locally
 
+Requires Node 24 (pinned in `.node-version`; `nvm use` or `fnm use` picks it up).
+
 ```bash
 npm install
 npm run dev
@@ -26,8 +28,10 @@ All meetup copy lives in `src/content/`. Change a file, save, and the pages that
 | `src/content/gallery.ts` | Gallery captions and photo paths |
 | `src/content/pillars.ts` | Community profile text |
 | `src/content/sponsors.ts` | Sponsor logo paths |
+| `src/content/highlights.ts` | Home page highlight cards |
+| `src/content/buying-guide.ts` | Keyboard buying guide on Tools |
+| `src/content/theme.ts` | Active colorway (see Theme below) |
 | `src/content/vendors.ts` | Stub for the future vendor directory |
-| `src/content/calculator.ts` | Stub for the future build calculator |
 
 ### Photos
 
