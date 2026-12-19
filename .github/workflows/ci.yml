@@ -27,7 +27,7 @@ jobs:
 
       - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version-file: .node-version
           cache: npm
 
       - name: Install dependencies
@@ -42,7 +42,7 @@ jobs:
       - name: Build static site
         run: npm run build
         env:
-          NEXT_PUBLIC_SITE_URL: https://ruangaksarakeyboard.com
+          NEXT_PUBLIC_SITE_URL: https://rakb.co.id
           NEXT_PUBLIC_SITE_ENV: staging
 
       - name: Check for known vulnerable dependencies
