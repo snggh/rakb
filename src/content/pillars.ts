@@ -11,14 +11,14 @@ export const pillars = [
   },
   {
     title: "Visible",
-    body: "Making keyboard culture more visible.",
+    body: "Making keyboard culture more visible by showcasing its diversity, creativity, and the people who shape the scene.",
   },
   {
     title: "Activate",
-    body: "Creating opportunities for people to engage and participate.",
+    body: "Creating opportunities for people to engage, participate, and contribute through shared experiences and collaborative activities.",
   },
   {
     title: "Amplify",
-    body: "Amplifying stories, creations, and collaborations.",
+    body: "Amplifying stories, creations, and collaborations to help ideas travel further and inspire more people within and beyond the keyboard scene.",
   },
 ] as const;
