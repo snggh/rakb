@@ -6,6 +6,9 @@ export const alt = `${site.name} — ${event.volumeLabel}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
+// Required by `output: "export"` — the card is rendered once at build time.
+export const dynamic = "force-static";
+
 export default function OpenGraphImage() {
   return new ImageResponse(
     (
@@ -16,8 +19,8 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#000000",
-          color: "#ededed",
+          background: "#1b1d1d",
+          color: "#f2f2ef",
           padding: 64,
           fontFamily: "sans-serif",
           position: "relative",
@@ -31,7 +34,7 @@ export default function OpenGraphImage() {
             left: 250,
             width: 700,
             height: 420,
-            background: "rgba(91, 157, 255, 0.18)",
+            background: "rgba(238, 105, 0, 0.22)",
             filter: "blur(80px)",
           }}
         />
@@ -41,11 +44,11 @@ export default function OpenGraphImage() {
             fontSize: 16,
             letterSpacing: 3,
             textTransform: "uppercase",
-            color: "#6f6f6f",
+            color: "#ff8a3d",
             fontWeight: 500,
           }}
         >
-          {event.volume} · {event.status}
+          {event.mission.concept} · {event.mission.code}
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
           <div
@@ -60,7 +63,7 @@ export default function OpenGraphImage() {
           >
             <div>Ruang Aksara</div>
             <div>Keyboard</div>
-            <div style={{ color: "#6f6f6f" }}>Meetup Vol. 2</div>
+            <div style={{ color: "#8c8e8f" }}>Meetup Vol. 2</div>
           </div>
         </div>
         <div
@@ -68,8 +71,8 @@ export default function OpenGraphImage() {
             display: "flex",
             justifyContent: "space-between",
             fontSize: 20,
-            color: "#a1a1a1",
-            borderTop: "1px solid #1f1f1f",
+            color: "#c5c7ca",
+            borderTop: "1px solid #393b3b",
             paddingTop: 24,
           }}
         >
