@@ -3,6 +3,8 @@ export type Member = {
   name: string;
   role: string;
   photo: string;
+  /** Shown with an "In Memoriam" note on the team grid. */
+  inMemoriam?: boolean;
 };
 
 export const members: Member[] = [
@@ -11,6 +13,7 @@ export const members: Member[] = [
     name: "Seno Rahmanto",
     role: "Founder & Creative Lead",
     photo: "/team/seno.webp",
+    inMemoriam: true,
   },
   {
     id: "dito",
