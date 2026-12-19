@@ -11,7 +11,7 @@ import { VenueMap } from "@/components/venue-map";
 import { event } from "@/content/event";
 import { galleryPreview, galleryVolumes } from "@/content/gallery";
 import { highlights } from "@/content/highlights";
-import { sponsors, sponsorsIntro } from "@/content/sponsors";
+import { showSponsors, sponsors, sponsorsIntro } from "@/content/sponsors";
 import { transport } from "@/content/transport";
 
 export default function HomePage() {
@@ -175,30 +175,32 @@ export default function HomePage() {
         </div>
       </div>
 
-      <div className="band-top relative overflow-hidden">
-        <div className="glow-soft" />
-        <div className="wrap relative pt-16 pb-6">
-          <h2 className="mb-2.5">Vendors &amp; supporters</h2>
-          <p className="m-0 max-w-54ch text-(--dim)">{sponsorsIntro}</p>
-        </div>
-        <div className="wrap relative pt-7 pb-9">
-          <div className="grid grid-cols-[repeat(auto-fill,minmax(10rem,1fr))] gap-2.5">
-            {sponsors.map((item) => (
-              <ImageSlot key={item.id} src={item.logo} alt={item.name} ratio="5 / 3" />
-            ))}
+      {showSponsors && (
+        <div className="band-top relative overflow-hidden">
+          <div className="glow-soft" />
+          <div className="wrap relative pt-16 pb-6">
+            <h2 className="mb-2.5">Vendors &amp; supporters</h2>
+            <p className="m-0 max-w-54ch text-(--dim)">{sponsorsIntro}</p>
+          </div>
+          <div className="wrap relative pt-7 pb-9">
+            <div className="grid grid-cols-[repeat(auto-fill,minmax(10rem,1fr))] gap-2.5">
+              {sponsors.map((item) => (
+                <ImageSlot key={item.id} src={item.logo} alt={item.name} ratio="5 / 3" />
+              ))}
+            </div>
+          </div>
+          <div className="wrap relative pb-18">
+            <div className="flex flex-wrap gap-2.5">
+              <Link href="/register" className="btn btn-primary">
+                Become a supporter
+              </Link>
+              <Link href="/community" className="btn btn-secondary">
+                About us
+              </Link>
+            </div>
           </div>
         </div>
-        <div className="wrap relative pb-18">
-          <div className="flex flex-wrap gap-2.5">
-            <Link href="/register" className="btn btn-primary">
-              Become a supporter
-            </Link>
-            <Link href="/community" className="btn btn-secondary">
-              About us
-            </Link>
-          </div>
-        </div>
-      </div>
+      )}
     </main>
   );
 }

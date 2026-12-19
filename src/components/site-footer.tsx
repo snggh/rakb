@@ -76,9 +76,11 @@ export function SiteFooter() {
           <ContactLink href={`mailto:${site.email}`} label="Email" icon={EnvelopeSimpleIcon}>
             {site.email}
           </ContactLink>
-          <ContactLink href={site.whatsapp} label="WhatsApp" icon={WhatsappLogoIcon} external>
-            {site.whatsappNumber}
-          </ContactLink>
+          {site.showWhatsapp && (
+            <ContactLink href={site.whatsapp} label="WhatsApp" icon={WhatsappLogoIcon} external>
+              {site.whatsappNumber}
+            </ContactLink>
+          )}
           <div className="mt-2.5 text-(--dimmer)">© 2026 {site.name}</div>
         </div>
       </div>

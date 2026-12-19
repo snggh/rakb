@@ -9,7 +9,7 @@ export type { Member } from "./members";
 export { gallery, galleryPreview, galleryVolumes } from "./gallery";
 export type { GalleryItem, GalleryVolume } from "./gallery";
 export { communityIntro, pillars } from "./pillars";
-export { sponsors, sponsorsIntro } from "./sponsors";
+export { showSponsors, sponsors, sponsorsIntro } from "./sponsors";
 export type { Sponsor } from "./sponsors";
 export { vendors } from "./vendors";
 export type { Vendor } from "./vendors";

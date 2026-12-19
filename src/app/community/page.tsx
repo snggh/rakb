@@ -4,7 +4,7 @@ import { ImageSlot } from "@/components/image-slot";
 import { Reveal } from "@/components/reveal";
 import { members } from "@/content/members";
 import { communityIntro, pillars } from "@/content/pillars";
-import { sponsors } from "@/content/sponsors";
+import { showSponsors, sponsors } from "@/content/sponsors";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -40,32 +40,42 @@ export default function CommunityPage() {
           {members.map((member, i) => (
             <Reveal key={member.id} delay={i * 0.04}>
               <div>
-                <ImageSlot src={member.photo} alt={member.name} ratio="4 / 5" className="mb-3" />
+                <ImageSlot
+                  src={member.photo}
+                  alt={member.inMemoriam ? `${member.name} (in memoriam)` : member.name}
+                  ratio="4 / 5"
+                  className="mb-3"
+                />
                 <div className="text-body-md font-medium tracking-heading">{member.name}</div>
                 <div className="mono mt-1">{member.role}</div>
+                {member.inMemoriam && (
+                  <div className="mono mt-1 text-(--dim) italic">In Memoriam</div>
+                )}
               </div>
             </Reveal>
           ))}
         </div>
       </section>
 
-      <div className="band-top">
-        <div className="wrap pt-14 pb-20">
-          <h2 className="mb-2.5">Sponsors &amp; vendors</h2>
-          <p className="mb-6.5 max-w-52ch text-(--dim)">
-            Vol. 1 ran on support from shops, artisans, and friends who supplied prizes and equipment.
-            Slots for Vol. 2 are open.
-          </p>
-          <div className="mb-7.5 grid grid-cols-2 gap-2.5 min-[42rem]:grid-cols-4">
-            {sponsors.slice(0, 4).map((item) => (
-              <ImageSlot key={item.id} src={item.logo} alt={item.name} ratio="5 / 3" />
-            ))}
+      {showSponsors && (
+        <div className="band-top">
+          <div className="wrap pt-14 pb-20">
+            <h2 className="mb-2.5">Sponsors &amp; vendors</h2>
+            <p className="mb-6.5 max-w-52ch text-(--dim)">
+              Vol. 1 ran on support from shops, artisans, and friends who supplied prizes and equipment.
+              Slots for Vol. 2 are open.
+            </p>
+            <div className="mb-7.5 grid grid-cols-2 gap-2.5 min-[42rem]:grid-cols-4">
+              {sponsors.slice(0, 4).map((item) => (
+                <ImageSlot key={item.id} src={item.logo} alt={item.name} ratio="5 / 3" />
+              ))}
+            </div>
+            <Link href="/register" className="btn btn-primary">
+              Sponsor Vol. 2
+            </Link>
           </div>
-          <Link href="/register" className="btn btn-primary">
-            Sponsor Vol. 2
-          </Link>
         </div>
-      </div>
+      )}
     </main>
   );
 }

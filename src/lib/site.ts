@@ -10,7 +10,15 @@ export const site = {
   email: "ruangaksarakb@gmail.com",
   whatsapp: "https://wa.me/6281290414505",
   whatsappNumber: "0812-9041-4505",
+  /** WhatsApp is hidden from the footer contacts for now; flip to true to show it. */
+  showWhatsapp: false,
 } as const;
+
+/**
+ * Tools is hidden from the menus (and sitemap) until it has real content.
+ * The /tools page still exists; flip to true to list it again.
+ */
+export const showTools = false;
 
 export const navItems = [
   { href: "/schedule", label: "Schedule" },
@@ -18,7 +26,7 @@ export const navItems = [
   { href: "/rules", label: "Rules" },
   { href: "/gallery", label: "Gallery" },
   { href: "/community", label: "About Us" },
-  { href: "/tools", label: "Tools" },
+  ...(showTools ? [{ href: "/tools", label: "Tools" } as const] : []),
   { href: "/faq", label: "FAQ" },
 ] as const;
 
