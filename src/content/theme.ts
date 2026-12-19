@@ -32,13 +32,16 @@ export const legendModes = [
   },
 ] as const;
 
-export const defaultLegendMode: LegendMode = "wob";
-
 export type Colorway = {
   id: string;
   name: string;
   /** Shown in the community/tools pages if we ever list past colorways. */
   note: string;
+  /**
+   * Legend mode for a first visit, before anyone picks one. Leave it out to
+   * follow the operating system's light/dark setting.
+   */
+  defaultMode?: LegendMode;
 };
 
 export const colorways = [
@@ -57,10 +60,27 @@ export const colorways = [
     name: "GMK A",
     note: "Deep teal-blue against a cool grey plate, with a red accent.",
   },
+  {
+    id: "mars-cadet",
+    name: "Mars Cadet",
+    note: "Off-white and grey mission hardware, charcoal instruments, one safety-orange accent.",
+    defaultMode: "bow",
+  },
 ] as const satisfies readonly Colorway[];
 
 /**
  * The colorway the site is currently wearing. Point this at the upcoming
  * meetup's theme — it is the single switch for the whole site and the logo.
  */
-export const activeColorway = "a";
+export const activeColorway: (typeof colorways)[number]["id"] = "mars-cadet";
+
+const active: Colorway | undefined = colorways.find((c) => c.id === activeColorway);
+
+/**
+ * The active colorway's first-visit legend mode, or `null` to follow the OS.
+ * A stored choice always wins over either.
+ */
+export const colorwayDefaultMode: LegendMode | null = active?.defaultMode ?? null;
+
+/** What the page renders before the pre-paint script runs, and without JavaScript. */
+export const defaultLegendMode: LegendMode = colorwayDefaultMode ?? "wob";

@@ -52,7 +52,7 @@ export function ImageSlot({
           className={
             bare
               ? "absolute inset-0 overflow-hidden"
-              : "image-slot absolute inset-0 overflow-hidden rounded-2.5"
+              : "image-slot absolute inset-0 overflow-hidden"
           }
         >
           {onOpen && src ? (

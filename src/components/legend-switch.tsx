@@ -1,7 +1,13 @@
 "use client";
 
 import { useCallback, useSyncExternalStore } from "react";
-import { defaultLegendMode, type LegendMode, legendModes, themeStorageKey } from "@/content/theme";
+import {
+  colorwayDefaultMode,
+  defaultLegendMode,
+  type LegendMode,
+  legendModes,
+  themeStorageKey,
+} from "@/content/theme";
 
 /**
  * WoB / BoW switch.
@@ -29,6 +35,9 @@ function subscribe(onStoreChange: () => void) {
   const root = document.documentElement;
   const observer = new MutationObserver(onStoreChange);
   observer.observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+
+  // A colorway with its own default mode never follows the OS.
+  if (colorwayDefaultMode) return () => observer.disconnect();
 
   // Until someone pins a mode, keep following the OS setting live.
   const query = window.matchMedia("(prefers-color-scheme: light)");

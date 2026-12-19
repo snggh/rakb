@@ -6,8 +6,8 @@ export const event = {
   tagline:
     "One room, a lot of boards. Bring your keyboard, run sound tests, share your builds, and meet people who take switches as seriously as you do.",
   dateLabel: "27 February 2027",
-  dayLabel: "Saturday, 09.30 – 18.00",
-  timeRange: "09.30 – 18.00",
+  dayLabel: "Saturday, 15.00 – 19.30",
+  timeRange: "15.00 – 19.30",
   registrationOpen: true,
   ctaOpen: "Register now",
   ctaClosed: "Registration not open yet",
@@ -22,6 +22,19 @@ export const event = {
    * proof — that all stays with the ticketing provider.
    */
   ticketUrl: null as string | null,
+  /**
+   * Mission framing for the Mars Cadet colorway — shown in the hero HUD and on
+   * the mission patch. `startsAt` drives the T-minus clock (WIB, UTC+7).
+   */
+  mission: {
+    concept: "Mission: Keyboard Exploration",
+    code: "RAKB-02",
+    startsAt: "2027-02-27T15:00:00+07:00",
+    endsAt: "2027-02-27T19:30:00+07:00",
+    /** Venue, to the nearest arc-minute (Cilandak, South Jakarta). */
+    coordinates: "06°17′S 106°48′E",
+    patchDate: "27.02.2027",
+  },
   capacity: "± 200 people",
   capacityNote: "Including 20 display tables",
   venue: {
@@ -38,7 +51,7 @@ The first Ruang Aksara Keyboard meetup was an extraordinary experience for us. S
 
 So we are glad to announce that Ruang Aksara Keyboard Meetup Vol. 2 is in preparation.`,
   announcementSignoff: "— The organisers, Ruang Aksara Keyboard",
-  heroImage: "/mascot/rakb-mascot-gmk-a.svg",
+  heroImage: "/mascot/rakb-mascot-mars-cadet.svg",
   announcementImage: "/gallery/vol1/dsc00750.webp",
 } as const;
 

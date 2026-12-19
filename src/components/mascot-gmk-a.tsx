@@ -229,10 +229,10 @@ export function MascotGmkA({
       </g>
       <MascotPaths list={mascotParts.face} />
       <MascotPaths list={mascotParts.armFist} />
-      <MascotPaths list={mascotParts.text} />
+      <MascotPaths list={mascotParts.text} paint="var(--mascot-callout)" />
       <MascotPaths list={mascotParts.tail} />
       <g className="mascot-spark">
-        <MascotPaths list={mascotParts.spark} />
+        <MascotPaths list={mascotParts.spark} paint="var(--mascot-spark)" />
       </g>
     </svg>
   );

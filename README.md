@@ -61,12 +61,35 @@ dressed in, one per meetup theme. It is set in one place:
 
 ```ts
 // src/content/theme.ts
-export const activeColorway = "a";
+export const activeColorway = "mars-cadet";
 ```
 
 Shipping now: `default` (Aksara — plain black, plain white, one blue accent),
-`foundation` (warm greige and cream, colourful alphas) and `a` (GMK A — deep
-teal-blue on a cool grey plate, red accent). The last two also recolour the logo.
+`foundation` (warm greige and cream, colourful alphas), `a` (GMK A — deep
+teal-blue on a cool grey plate, red accent) and `mars-cadet` (Vol. 2 — off-white
+and grey hardware, charcoal instruments, safety-orange accent; inspired by GMK
+Mars Cadet). All but the first also recolour the logo; `mars-cadet` recolours
+the mascot too (`--mascot-*` tokens).
+
+A colorway can set `defaultMode` in `src/content/theme.ts` to choose the
+legend mode for a first visit (`mars-cadet` opens in BoW). Without it, the
+first visit follows the OS. A stored choice always wins.
+
+### Mars Cadet: HUD chrome and mission copy
+
+The Vol. 2 brief is "Mission: Keyboard Exploration", so the home hero carries
+spacecraft-interface chrome: a technical grid (`HudGrid`), a viewfinder frame
+with corner readouts (`HudFrame`), a T-minus clock (`MissionClock`) and an
+original mission patch (`MissionPatch`, also in the footer). All of it reads
+`--hud-*` / `--patch-*` tokens, so it follows any colorway.
+
+The copy lives in `event.mission` in `src/content/event.ts`: concept line,
+mission code, start/end times (they drive the clock), venue coordinates and
+the patch date. Titles use Michroma (`--font-display`), set only by the
+`mars-cadet` colorway; body text stays Geist.
+
+Static versions for print and social: `public/logo/rakb-logo-mars-cadet.svg`
+and `public/mascot/rakb-mascot-mars-cadet.svg`.
 
 To add the next one:
 
