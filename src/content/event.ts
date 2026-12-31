@@ -4,14 +4,38 @@ export const event = {
   status: "In preparation",
   titleLines: ["Ruang Aksara", "Keyboard", "Meetup Vol. 2"] as const,
   tagline:
-    "One room, a lot of boards. Bring your build, run sound tests, trade keycaps, and meet people who take switches as seriously as you do.",
-  dateLabel: "5 December 2026",
-  dayLabel: "Saturday, 09.30 – 17.00",
-  timeRange: "09.30 – 17.00",
+    "One room, a lot of boards. Bring your keyboard, run sound tests, share your builds, and meet people who take switches as seriously as you do.",
+  dateLabel: "27 February 2027",
+  dayLabel: "Saturday, 15.00 – 19.30",
+  timeRange: "15.00 – 19.30",
   registrationOpen: true,
   ctaOpen: "Register now",
   ctaClosed: "Registration not open yet",
-  capacity: "± 80 people",
+
+  /**
+   * Registration is handled by an external ticketing platform. Put the public
+   * ticket page URL here (https only) and every "Register" button on the site
+   * points at it. While this is `null` the buttons lead to /register, which
+   * explains that the ticket link is not live yet.
+   *
+   * The site itself never collects names, emails, phone numbers or payment
+   * proof — that all stays with the ticketing provider.
+   */
+  ticketUrl: null as string | null,
+  /**
+   * Mission framing for the Mars Cadet colorway — shown in the hero HUD and on
+   * the mission patch. `startsAt` drives the T-minus clock (WIB, UTC+7).
+   */
+  mission: {
+    concept: "Mission: Keyboard Exploration",
+    code: "RAKB-02",
+    startsAt: "2027-02-27T15:00:00+07:00",
+    endsAt: "2027-02-27T19:30:00+07:00",
+    /** Venue, to the nearest arc-minute (Cilandak, South Jakarta). */
+    coordinates: "06°17′S 106°48′E",
+    patchDate: "27.02.2027",
+  },
+  capacity: "± 200 people",
   capacityNote: "Including 20 display tables",
   venue: {
     shortName: "BMW Motorrad Flagship",
@@ -27,8 +51,8 @@ The first Ruang Aksara Keyboard meetup was an extraordinary experience for us. S
 
 So we are glad to announce that Ruang Aksara Keyboard Meetup Vol. 2 is in preparation.`,
   announcementSignoff: "— The organisers, Ruang Aksara Keyboard",
-  heroImage: null as string | null,
-  announcementImage: null as string | null,
+  heroImage: "/mascot/rakb-mascot-mars-cadet.svg",
+  announcementImage: "/gallery/vol1/dsc00750.webp",
 } as const;
 
 export function mapEmbedSrc(query: string) {

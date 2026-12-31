@@ -4,6 +4,12 @@ export type Sponsor = {
   logo?: string;
 };
 
+/**
+ * Hidden until Vol. 2 tickets open. Flip to true to show the sponsor
+ * sections on the home and About Us pages again.
+ */
+export const showSponsors = false;
+
 export const sponsors: Sponsor[] = [
   { id: "sp1", name: "Sponsor logo" },
   { id: "sp2", name: "Sponsor logo" },
