@@ -5,7 +5,7 @@ import type { MascotPath } from "@/components/mascot-gmk-a-paths";
  * can repaint the mascot from globals.css. The `fill` attribute keeps the
  * original colour as a fallback; the inline style wins wherever CSS runs.
  */
-const PAINT: Record<string, string> = {
+export const MASCOT_PAINT: Record<string, string> = {
   "#1d648a": "var(--mascot-ink)",
   "#00648c": "var(--mascot-ink-2)",
   "#d8dee2": "var(--mascot-cap)",
@@ -34,33 +34,11 @@ export function MascotPaths({ list, paint }: MascotPathsProps) {
           fill={p.fill}
           opacity={p.opacity}
           style={{
-            fill: paint ?? PAINT[p.fill.toLowerCase()] ?? p.fill,
+            fill: paint ?? MASCOT_PAINT[p.fill.toLowerCase()] ?? p.fill,
             mixBlendMode: p.blend,
           }}
         />
       ))}
     </>
-  );
-}
-
-type PivotProps = {
-  at: { readonly x: number; readonly y: number };
-  className: string;
-  children: React.ReactNode;
-};
-
-/**
- * Lets CSS rotate `children` about a point in viewBox units without relying on
- * `transform-origin`, whose reference box differs between browsers for SVG.
- * The outer and inner groups carry attribute transforms; only the middle one
- * is styled, so a CSS transform never overrides an attribute.
- */
-export function Pivot({ at, className, children }: PivotProps) {
-  return (
-    <g transform={`translate(${at.x} ${at.y})`}>
-      <g className={className}>
-        <g transform={`translate(${-at.x} ${-at.y})`}>{children}</g>
-      </g>
-    </g>
   );
 }
