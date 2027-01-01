@@ -24,8 +24,9 @@ export default function RegisterPage() {
         <h1 className="page-title">Claim your slot</h1>
 
         <p className="mb-8 max-w-54ch text-base leading-prose text-(--dim)">
-          {event.dateLabel} · {event.venue.shortName}. Display tables are limited to{" "}
-          {event.capacityNote.toLowerCase()}, so slots go in the order they are booked.
+          {event.dateLabel} · {event.venue.shortName}. Space is limited to{" "}
+          {event.capacity} and {event.capacityNote.toLowerCase()}, so slots go in the order they are
+          booked.
         </p>
 
         <div className="panel mb-10 max-w-xl p-8">

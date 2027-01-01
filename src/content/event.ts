@@ -31,12 +31,12 @@ export const event = {
     code: "RAKB-02",
     startsAt: "2027-02-27T15:00:00+07:00",
     endsAt: "2027-02-27T19:30:00+07:00",
-    /** Venue, to the nearest arc-minute (Cilandak, South Jakarta). */
-    coordinates: "06°17′S 106°48′E",
+    /** Venue, from the Google Maps pin (-6.29281, 106.79915). */
+    coordinates: "06°17′34″S 106°47′57″E",
     patchDate: "27.02.2027",
   },
-  capacity: "± 200 people",
-  capacityNote: "Including 20 display tables",
+  capacity: "± 150 people",
+  capacityNote: "Up to 350 keyboards on display",
   venue: {
     shortName: "BMW Motorrad Flagship",
     fullName: "BMW Motorrad Indonesia Flagship Store",
