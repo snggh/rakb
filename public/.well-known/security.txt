@@ -1,0 +1,5 @@
+# Found a security problem on this site? Please tell us privately.
+Contact: mailto:ruangaksarakb@gmail.com
+Expires: 2027-12-31T00:00:00Z
+Preferred-Languages: id, en
+Canonical: https://rakb.co.id/.well-known/security.txt

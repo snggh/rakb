@@ -13,19 +13,23 @@
   Referrer-Policy: strict-origin-when-cross-origin
 
   # The site needs none of these. Deny them up front.
-  Permissions-Policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=(), interest-cohort=()
+  Permissions-Policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=(), browsing-topics=()
+
+  # Keep other sites from holding a handle to this window.
+  Cross-Origin-Opener-Policy: same-origin
 
   # HTTPS only, for two years, including subdomains.
   Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
 
   # Content Security Policy.
-  #   script-src keeps 'unsafe-inline': Next's App Router streams its RSC payload
-  #     through inline <script> tags whose contents change every build, so a hash
-  #     or nonce allowlist is not maintainable on a static export. 'self' still
-  #     blocks every external script origin, which is the attack that matters here.
+  #   script-src keeps 'unsafe-inline' here only because one header covers every
+  #     page, and Next's inline scripts differ per page and per build. The strict
+  #     half is scripts/csp.mjs: it writes a per-page <meta> policy listing the
+  #     exact script hashes. Browsers enforce both, so inline injection is blocked.
+  #   script-src-attr 'none' blocks onclick="..." style handlers everywhere.
   #   frame-src allows only the Google Maps venue embed.
   #   connect-src 'self' — the site makes no outbound requests at all.
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
 
 # Hashed build assets never change under the same name.
 /_next/static/*
