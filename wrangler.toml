@@ -6,6 +6,12 @@
 # runtime in the request path.
 name = "rakb"
 compatibility_date = "2026-09-12"
+# Production is served on rakb.co.id only. The workers.dev copy would be an
+# indexable duplicate that skips every rule set on the rakb.co.id zone.
+workers_dev = false
+# Branch previews stay on: they are what PR reviews use, and Cloudflare already
+# sends them with `X-Robots-Tag: noindex`.
+preview_urls = true
 
 [assets]
 # `npm run build` (next build, output: "export") writes here.
@@ -35,6 +41,9 @@ html_handling = "auto-trailing-slash"
 # variables, never the routing behaviour.
 [env.dev]
 name = "rakb-dev"
+# dev.rakb.co.id is not attached yet, so this Worker still needs its
+# workers.dev address.
+workers_dev = true
 
 [env.dev.assets]
 directory = "./out"

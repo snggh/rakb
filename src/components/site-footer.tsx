@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { EnvelopeSimpleIcon } from "@phosphor-icons/react/dist/ssr/EnvelopeSimple";
 import { InstagramLogoIcon } from "@phosphor-icons/react/dist/ssr/InstagramLogo";
-import { WhatsappLogoIcon } from "@phosphor-icons/react/dist/ssr/WhatsappLogo";
 import { YoutubeLogoIcon } from "@phosphor-icons/react/dist/ssr/YoutubeLogo";
 import type { Icon, IconWeight } from "@phosphor-icons/react";
 import { RegisterCta } from "@/components/register-cta";
@@ -76,11 +75,6 @@ export function SiteFooter() {
           <ContactLink href={`mailto:${site.email}`} label="Email" icon={EnvelopeSimpleIcon}>
             {site.email}
           </ContactLink>
-          {site.showWhatsapp && (
-            <ContactLink href={site.whatsapp} label="WhatsApp" icon={WhatsappLogoIcon} external>
-              {site.whatsappNumber}
-            </ContactLink>
-          )}
           <div className="mt-2.5 text-(--dimmer)">© 2026 {site.name}</div>
         </div>
       </div>

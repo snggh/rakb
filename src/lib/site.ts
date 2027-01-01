@@ -8,10 +8,6 @@ export const site = {
   instagramHandle: "@ruangaksarakb",
   youtubeHandle: "@ruangaksarakb",
   email: "ruangaksarakb@gmail.com",
-  whatsapp: "https://wa.me/6281290414505",
-  whatsappNumber: "0812-9041-4505",
-  /** WhatsApp is hidden from the footer contacts for now; flip to true to show it. */
-  showWhatsapp: false,
 } as const;
 
 /**
