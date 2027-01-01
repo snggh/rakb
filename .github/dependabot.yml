@@ -5,6 +5,10 @@ updates:
     target-branch: develop
     schedule:
       interval: weekly
+    # Wait out the window in which a hijacked release usually gets caught.
+    # Security updates are not delayed by this.
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 5
     groups:
       # One PR for the routine patch bumps instead of ten.
@@ -23,3 +27,5 @@ updates:
     target-branch: develop
     schedule:
       interval: monthly
+    cooldown:
+      default-days: 7

@@ -284,13 +284,23 @@ Netlify, same format). It sets HSTS, `X-Content-Type-Options`,
 `X-Frame-Options`, `Referrer-Policy`, a restrictive `Permissions-Policy`, and a
 Content Security Policy.
 
-One honest caveat on the CSP: `script-src` keeps `'unsafe-inline'`. Next's App
-Router streams its payload through inline `<script>` tags whose contents change
-on every build, so a hash allowlist would break each deploy and a nonce needs a
-server that a static export does not have. `'self'` still blocks every external
-script origin, which is the injection path that actually matters for a site with
-no user input. If the CSP ever needs to be strict, that is the moment to move off
-static export.
+The CSP comes in two halves, and browsers enforce both. The header keeps
+`'unsafe-inline'` for scripts, because Next's inline `<script>` tags differ per
+page and per build. `scripts/csp.mjs` closes that gap: it runs at the end of
+`npm run build`, hashes each page's inline scripts, and writes them into a
+`<meta>` policy on that page. An injected inline script has no matching hash and
+does not run.
+
+Two consequences:
+
+- Always build with `npm run build`, never bare `next build`, or the strict half
+  is missing.
+- Leave Cloudflare features that inject scripts into pages (Rocket Loader, Zaraz,
+  Web Analytics auto-injection, Bot Fight Mode's JavaScript detections) **off**.
+  The CSP blocks them.
+
+`public/.well-known/security.txt` tells researchers where to report problems. Its
+`Expires` date is 31 December 2027; renew it before then.
 
 After the first deploy, check the headers actually arrived:
 

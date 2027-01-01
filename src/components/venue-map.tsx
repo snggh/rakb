@@ -15,7 +15,7 @@ export function VenueMap({ query, title = "Venue map", caption }: VenueMapProps)
           src={mapEmbedSrc(query)}
           className="map-embed"
           loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
+          referrerPolicy="strict-origin-when-cross-origin"
         />
       </div>
       {caption ? <p className="mt-2 text-caption text-(--dimmer)">{caption}</p> : null}
