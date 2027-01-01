@@ -21,10 +21,10 @@ const EYES = {
 
 /**
  * The easter egg: this many clicks or taps on the mascot inside this window
- * fires `onSecret`. Five quick taps is deliberate enough not to happen by
- * accident, and short enough to find by playing with the wave.
+ * fires `onSecret`. A single tap only waves, so the second one is what opens
+ * it: easy to find just by playing with the wave.
  */
-const SECRET_TAPS = 5;
+const SECRET_TAPS = 2;
 const SECRET_WINDOW_MS = 2500;
 
 /** Distance (in viewBox units) at which the gaze reaches full deflection. */
@@ -72,7 +72,7 @@ function clientToSvg(svg: SVGSVGElement, clientX: number, clientY: number): Vec 
 type MascotGmkAProps = {
   className?: string;
   "aria-label"?: string;
-  /** Fired after a burst of quick clicks or taps: the hook for the hidden mini game. */
+  /** Fired after two quick clicks or taps: the hook for the hidden typing test. */
   onSecret?: () => void;
 };
 

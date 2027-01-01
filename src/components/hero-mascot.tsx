@@ -4,9 +4,9 @@ import dynamic from "next/dynamic";
 import { useCallback, useState } from "react";
 import { MascotGmkA } from "@/components/mascot-gmk-a";
 
-// The game only ships once someone finds it.
-const MascotRunOverlay = dynamic(
-  () => import("@/components/mascot-run/mascot-run-overlay").then((m) => m.MascotRunOverlay),
+// The typing test only ships once someone finds it.
+const TypingTestOverlay = dynamic(
+  () => import("@/components/typing-test/typing-test-overlay").then((m) => m.TypingTestOverlay),
   { ssr: false },
 );
 
@@ -14,16 +14,16 @@ type HeroMascotProps = {
   className?: string;
 };
 
-/** The homepage mascot, with the mini game hiding behind a burst of taps. */
+/** The homepage mascot, with the typing test hiding behind two quick taps. */
 export function HeroMascot({ className }: HeroMascotProps) {
   const [open, setOpen] = useState(false);
-  const openGame = useCallback(() => setOpen(true), []);
-  const closeGame = useCallback(() => setOpen(false), []);
+  const openTest = useCallback(() => setOpen(true), []);
+  const closeTest = useCallback(() => setOpen(false), []);
 
   return (
     <>
-      <MascotGmkA className={className} onSecret={openGame} />
-      {open ? <MascotRunOverlay onClose={closeGame} /> : null}
+      <MascotGmkA className={className} onSecret={openTest} />
+      {open ? <TypingTestOverlay onClose={closeTest} /> : null}
     </>
   );
 }
