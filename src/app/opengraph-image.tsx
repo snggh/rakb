@@ -74,7 +74,6 @@ export default function OpenGraphImage() {
             <path key={`${star.x}-${star.y}`} d={starPath(star)} fill="#f0b64a" />
           ))}
         </svg>
-        {/* eslint-disable-next-line @next/next/no-img-element -- rendered by Satori, not the browser */}
         <img
           src={`data:image/svg+xml;base64,${mascot}`}
           alt=""
