@@ -138,16 +138,22 @@ function a11y(decorative: boolean | undefined, label: string) {
  * the counters of R and A go down first (they carry the tagline token, which is
  * the pill colour in every colorway), then the letters on top.
  */
+const glyphs = [
+  { fill: "--logo-tagline", d: d.counters },
+  { fill: "--logo-letter-r", d: d.letterR },
+  { fill: "--logo-letter-a", d: d.letterA },
+  { fill: "--logo-letter-k", d: d.letterK },
+  { fill: "--logo-letter-b", d: d.letterB },
+  { fill: "--logo-mark", d: d.accentMark },
+  { fill: "--logo-wink", d: d.accentWink },
+] as const;
+
 function Glyphs() {
   return (
     <>
-      <path fill="var(--logo-tagline)" d={d.counters} />
-      <path fill="var(--logo-letter-r)" d={d.letterR} />
-      <path fill="var(--logo-letter-a)" d={d.letterA} />
-      <path fill="var(--logo-letter-k)" d={d.letterK} />
-      <path fill="var(--logo-letter-b)" d={d.letterB} />
-      <path fill="var(--logo-mark)" d={d.accentMark} />
-      <path fill="var(--logo-wink)" d={d.accentWink} />
+      {glyphs.map((g) => (
+        <path key={g.fill} fill={`var(${g.fill})`} d={g.d} />
+      ))}
     </>
   );
 }
@@ -177,6 +183,18 @@ export function LogoBadge({ className = "logo-badge", decorative, style }: LogoP
   );
 }
 
+/** The compact mark's geometry, shared with the typing test's canvas-drawn result card. */
+export const logoMark = {
+  width: 1995.6,
+  height: 702.2,
+  plates: [
+    { fill: "--logo-border", inset: 0 },
+    { fill: "--logo-plate", inset: 26 },
+    { fill: "--logo-pill", inset: 86 },
+  ],
+  glyphs,
+} as const;
+
 /**
  * Compact mark: the RAKB; pill on its own, for the header and small surfaces.
  * The stadium is drawn here rather than cropped from the badge so the rings
@@ -185,13 +203,21 @@ export function LogoBadge({ className = "logo-badge", decorative, style }: LogoP
 export function LogoMark({ className = "logo-mark", decorative }: LogoProps) {
   return (
     <svg
-      viewBox="0 0 1995.6 702.2"
+      viewBox={`0 0 ${logoMark.width} ${logoMark.height}`}
       className={className}
       {...a11y(decorative, "Ruang Aksara Keyboard")}
     >
-      <rect x="0" y="0" width="1995.6" height="702.2" rx="351.1" fill="var(--logo-border)" />
-      <rect x="26" y="26" width="1943.6" height="650.2" rx="325.1" fill="var(--logo-plate)" />
-      <rect x="86" y="86" width="1823.6" height="530.2" rx="265.1" fill="var(--logo-pill)" />
+      {logoMark.plates.map((p) => (
+        <rect
+          key={p.fill}
+          x={p.inset}
+          y={p.inset}
+          width={logoMark.width - p.inset * 2}
+          height={logoMark.height - p.inset * 2}
+          rx={logoMark.height / 2 - p.inset}
+          fill={`var(${p.fill})`}
+        />
+      ))}
       <g transform="translate(-172,-46.9)">
         <g transform="translate(0,867) scale(0.1,-0.1)">
           <Glyphs />

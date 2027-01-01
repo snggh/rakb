@@ -19,23 +19,6 @@ export type MascotPath = {
 
 export const MASCOT_VIEWBOX = "0 0 312 380";
 
-/**
- * Pivot points (viewBox units) used when the limbs move.
- *
- * - `hipBack` / `hipFront`: the round hip joints where each leg meets the keycap.
- * - `shoulderOpen`: where the raised open hand meets the keycap.
- * - `shoulderFist`: where the fist arm leaves the keycap.
- * - `pupilLeft` / `pupilRight`: pupil centres, for the shocked stare.
- */
-export const MASCOT_PIVOTS = {
-  hipBack: { x: 117, y: 267 },
-  hipFront: { x: 164, y: 276 },
-  shoulderOpen: { x: 80, y: 224 },
-  shoulderFist: { x: 165, y: 240 },
-  pupilLeft: { x: 113, y: 190 },
-  pupilRight: { x: 140, y: 188 },
-} as const;
-
 export const mascotParts = {
   shadow: [
     { d: "M138.43 380c65.347 0 118.322-12.753 118.322-28.485s-52.975-28.486-118.322-28.486-118.323 12.754-118.323 28.486S73.082 380 138.43 380", fill: "#1d648a", opacity: 0.6, blend: "multiply" },
